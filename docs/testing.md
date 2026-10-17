@@ -312,9 +312,3 @@ For ordinary production tests, a Smart Hopper needs its native item filter set
 to the supplied product and free capacity. A basic hopper is not a smart target.
 A portal-to-belt-to-fountain chain exercises native supply, selection and launch;
 the isolated receive probe above does not replace that check.
-
-On the local X11 computer tool, instantaneous click/key pulses can be missed.
-A stationary drag with `--steps 1 --duration .1` provides a held UI click.
-Captured mouse placement needs a held button without motion events; repeated
-stationary motion events can rotate the camera or repeat placement. Always
-activate the game immediately before input.
