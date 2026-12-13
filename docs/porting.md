@@ -5,8 +5,8 @@ Blueprint defaults and UI assets independently. FountainControl is intentionally
 pinned to one executable; a successful UE4SS startup or similar version number
 is not proof that its native hooks are compatible.
 
-The current profile is [1.1.5024](research/1.1.5024/reference-build.json);
-[its audit](research/1.1.5024/port-audit.md) records the 4963-to-5024 port.
+The current profile is [1.1.5035](research/1.1.5035/reference-build.json);
+[its audit](research/1.1.5035/port-audit.md) records the 5024-to-5035 port.
 `dump_reference.py` defaults to this current profile. Select an archived profile
 explicitly when disassembling its matching executable. PE function bounds now
 follow chained unwind records; comparing only the first `.pdata` span can miss

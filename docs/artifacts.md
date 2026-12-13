@@ -9,7 +9,8 @@ to recreate the large/environment-specific ones.
 
 | Location | What it preserves |
 |---|---|
-| [research/1.1.5024/reference-build.json](research/1.1.5024/reference-build.json) | Current executable, hook, ABI and layout profile; accompanied by port audit, fresh native oracle reports and live defaults. |
+| [research/1.1.5035/reference-build.json](research/1.1.5035/reference-build.json) | Current executable, hook, ABI and layout profile; accompanied by port audit, fresh native oracle reports and live defaults. |
+| [research/1.1.5024/reference-build.json](research/1.1.5024/reference-build.json) | Archived 0.1.8 profile, port audit and native reports. |
 | [research/1.0.4963/reference-build.json](research/1.0.4963/reference-build.json) | Exact game/loader identities; 22 native hooks, helpers/research anchors, typedefs and raw layouts. Historical data, not mod configuration. |
 | [research/1.0.4963/individual/](research/1.0.4963/individual/) | Original placed upright actor, ThrowIndicator and SmartCannonFacility LiveView JSON dumps. Addresses, object names and FName indices belong to that old session. |
 | [fountain-range-verification.json](research/1.0.4963/fountain-range-verification.json) | Original native upright oracle results: 10,000 points, slices, translation/rotation, max-distance ignored. |

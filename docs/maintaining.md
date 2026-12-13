@@ -12,8 +12,8 @@ actually tested, not compatibility with whatever Steam installs next.
 2. Follow [build.md](build.md) for a standalone build and host checks.
 3. Use [testing.md](testing.md) to make fresh disposable integration fixtures.
 4. For a game update, follow [porting.md](porting.md), using the current build
-   snapshot in [reference-build.json](research/1.1.5024/reference-build.json).
-   The previous 4963 profile remains archived in its own directory.
+   snapshot in [reference-build.json](research/1.1.5035/reference-build.json).
+   The 4963 and 5024 profiles remain archived.
 5. [artifacts.md](artifacts.md) inventories small included evidence and gives
    creation steps for binaries, dumps, mappings, saves and logs not committed.
 
@@ -25,19 +25,19 @@ and is not loaded by the mod.
 
 ## Current state and release workflow
 
-The supported executable is Alchemy Factory **1.1.5024 / Steam build 25991404**,
+The supported executable is Alchemy Factory **1.1.5035 / Steam build 27309397**,
 UE **5.7.4**, Win64, Steam app **3669570**. Its SHA256 is
-`e44fbdbd469fc42a217741da8dbcdcfa967afa245af4a21d1b305110e08d456a`.
+`99e816f7700e5e58854160a4f8dd3f8cc5ee7f8437e6c1c73206cc386f3dd86f`.
 The tested stock loader archive is **UE4SS_v3.0.1-1161-g6eb3d9bc.zip**; the
 SDK is pinned separately in bootstrap. See the reference JSON for checksums
 and the archive/banner discrepancy. No custom UE4SS signatures, engine override
 or loader settings are needed on this tested combination. The older parent
 project's ForcePull/946 staging instructions are obsolete for this setup.
 
-0.1.8 ports the native integration to game 1.1.5024; see
-[the port audit](research/1.1.5024/port-audit.md). The feature set includes the range correction, styled Inspect UI, per-save persistence,
+0.1.9 ports the native integration to game 1.1.5035; see
+[the port audit](research/1.1.5035/port-audit.md). The feature set includes the range correction, styled Inspect UI, per-save persistence,
 clone/move transfer, embedded blueprint settings, ghost previews, 0.1 m steps,
-cloud-synced companion location and MIT license. The user reported a successful Windows test for 0.1.7. The 0.1.8 port
+cloud-synced companion location and MIT license. The user reported a successful Windows test for 0.1.7. The 0.1.9 port
 was tested on Linux/Proton Experimental; Windows was not rerun. [validation.md](validation.md) records which versions and loader
 builds received each check. No further feature implementation was pending when
 this handoff was written. Equivalent live arrivals for non-hopper receivers,

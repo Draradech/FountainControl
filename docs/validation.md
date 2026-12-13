@@ -1,5 +1,53 @@
-# Validation through 0.1.8
+# Validation through 0.1.9
 
+## 0.1.9 game update — 2026-12-13
+
+Tested Alchemy Factory **1.1.5035** (Steam 27309397, UE 5.7.4), UE4SS
+1161 and Proton Experimental. See the [port audit](research/1.1.5035/port-audit.md).
+The 5024 executable gate refused the new build. The 5035 port initialized
+all 22 hooks. The successful gameplay runs used `-dx11 -norhithread` in
+a 1600 × 900 window. No persistent Steam launch options were changed.
+
+- Host Lua state tests, sanitized C++ PNG tests, both archived PNG fixture
+  pairs and 10,080 native trajectory comparisons passed, including 250
+  repaired paths. Both range reports have zero equation mismatches.
+- A separate copy of the old disposable Sandbox slot and its stale
+  companion became `FountainControl_5035_Dev`. Live inventory identified
+  the current objects. The expected mismatch warning appeared and surviving
+  keys recovered 700/300 and 350/150 cm. New keys used defaults.
+- E opened the two controls. Mouse input exercised zero, 10 m, Default
+  and a 3.2 m horizontal cap. Measured settled radii were 479.724 cm at
+  Default and 300 and 150 cm for the two restored caps.
+- All 14 hopper delivery cases passed with six repaired flights counted
+  in each of the receive, visual and arrival paths.
+- Middle-button copy previewed and placed a 320 cm cap. The new one-building
+  PNG passed inspection with one valid metadata chunk, 1000/320 cm and
+  native footer d5af4250. It previewed and placed correctly after restart.
+  The archived 5024 pair of fountains previewed and placed at 300 and
+  150 cm despite local key collisions. Cancellation cleared preview state.
+- SaveGame1 and its companion had matching SHA256. A fresh process restored
+  all nine saved settings. Steam logged successful uploads of both files.
+- Without the UE4SS proxy or FountainControl, SaveGame1 loaded and saved
+  again. Its native SHA changed and its JSON companion stayed byte-identical.
+  After re-enabling with commands disabled, the expected checksum warning
+  appeared. E showed the imported 3.5 m and 1.5 m limits. Saving again
+  restored the matching fingerprint and all nine original settings.
+
+One initial launch reported a GPU crash with the old mod gated off. Other
+Proton runs stalled at startup or during loading. Stalls after loading also
+occurred with FountainControl removed and with the loader removed. The
+successful vanilla and final production retries added `-NoAsyncLoadingThread` and requested
+`-ExecCmds="t.MaxFPS 60"`. The cause and effectiveness of individual flags
+were not established. No crash report was submitted.
+
+All 52 pre-existing save and blueprint files retained their SHA256 values.
+The disposable world and two test PNGs are additional files. The loader
+configuration was restored and development commands turned off.
+
+The live scope excluded autosave rotation, normal belt-fed production,
+cut/move, catalog editing, mod-free PNG placement, storage layout restoration,
+non-hopper arrivals, Windows, long sessions and a second-machine cloud download.
+Workshop was inspected only. Earlier coverage below applies to older versions.
 
 ## 0.1.8 game-update port — 2026-10-16
 
