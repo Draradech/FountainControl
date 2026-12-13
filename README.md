@@ -1,7 +1,7 @@
 # FountainControl
 
-Give Alchemy Factory's upright Arcane Fountains adjustable range limits, and
-allow them to feed receivers near or directly below them.
+Give Alchemy Factory's upright Arcane Fountains adjustable range limits and
+optionally allow them to feed receivers near or directly below them.
 
 Aim at a fountain and press **E** (the game's Inspect key) to open its controls.
 Changes take effect immediately. FountainControl supports singleplayer;
@@ -15,8 +15,8 @@ hanging fountains and other launchers are unaffected.
 - **Horizontal limit:** choose **0 to 5 m** in **0.1 m** steps, or **Default**
   to keep the game's full horizontal reach. Use this to keep a fountain
   feeding its own production chain.
-- **Remove the central exclusion:** enabled by default, allowing delivery
-  into the normally unreachable region near the fountain's centre.
+- **Remove the central exclusion:** off by default. Enable it in `config.ini` to
+  reach receivers near or directly below the fountain.
 - **Range previews:** smaller horizontal limits shrink the existing range
   ring. Copy, move and blueprint ghosts show each fountain's configured ring.
 - **Copy, move and blueprint:** moving preserves limits, copying duplicates
@@ -31,8 +31,9 @@ visible ring; the ring does not describe the entire three-dimensional range.
 
 The original fountain has an unreachable region around its vertical axis,
 which becomes wider for receivers farther above or below the emission point.
-FountainControl fills that region while retaining the original outer reach
-and maximum drop. The two limit sliders can restrict that range further.
+With exclusion removal enabled, FountainControl fills that region while
+retaining the original outer reach and maximum drop. The two sliders can
+restrict that range further.
 
 ![Vertical cross-sections of the original fountain range with its central exclusion, and FountainControl's corrected range with the centre filled.](docs/images/fountain-range.png)
 
@@ -74,16 +75,17 @@ reinstallation; the game ignores them and still loads normally.
 ## Configuration
 
 The two distance limits are set separately for each fountain in its interface.
-If you want to disable the central exclusion fix, open
+By default, the game's central exclusion stays in place. To remove it for all
+upright fountains, open
 `ue4ss/Mods/FountainControl/config.ini` and change this setting:
 
 ```ini
 [UprightFountains]
-RemoveCenterExclusion = false
+RemoveCenterExclusion = true
 ```
 
 Restart the game after changing this option. The distance sliders remain
-available with either value. Change it back to `true` to fill the centre again.
+available with either value. Set it to `false` to restore the original exclusion.
 
 ## Saves and blueprints
 

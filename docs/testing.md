@@ -186,7 +186,10 @@ dofile(FCDev.root..'/delivery-test.lua')
 Copy `tools/game_tests/delivery.lua` into the installed mod as
 `delivery-test.lua`, then `python3 tools/probe.py runtime/delivery-driver.lua`.
 Alternatively prepend the two assignments to the file passed through stdin.
-Wait for **DELIVERY COMPLETE: 14 cases** and check there is no DELIVERY FAILED.
+Run once with the default `RemoveCenterExclusion = false` and again with
+`true` after restarting. The six vertical cases expect delivery only when
+removal is enabled. For each run, wait for **DELIVERY COMPLETE: 14 cases**
+and check there is no DELIVERY FAILED. Keep the game unpaused until then.
 Remove the installed helper after testing. The test moves the real receiver,
 injects SilverCoin through the native hopper path and checks delayed inventory
 arrival; it restores location/source settings on success and caught failure.

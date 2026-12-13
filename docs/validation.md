@@ -1,5 +1,25 @@
 # Validation through 0.1.9
 
+## 0.1.9 default change and retest — 2026-12-13
+
+The packaged INI and missing-key fallback now keep the game's central
+exclusion. The earlier port checks below used removal enabled.
+
+Two Steam launches with no extra game arguments stalled before the menu
+on Proton Experimental, including one with development commands disabled.
+A third launch without the UE4SS proxy also stalled before the menu.
+The cause remains unknown. The usual Proton DLL override was left in place.
+
+With `-dx11 -norhithread`, the disposable Sandbox save loaded. With the new
+default, E showed the saved 3.5 m and 1.5 m limits. Quick copy previewed a
+150 cm ring and the archived blueprint previewed 300 cm and 150 cm rings.
+All 14 hopper cases passed with zero repaired flights. The host state,
+sanitizer, PNG fixture and 10,080-point trajectory suites also passed.
+Both regenerated native range reports matched the archived results.
+With removal enabled, opening the pause menu during the first run interrupted
+a flight. A full uninterrupted rerun passed all 14 cases. All 58 pre-existing
+save and blueprint files retained their original hashes.
+
 ## 0.1.9 game update — 2026-12-13
 
 Tested Alchemy Factory **1.1.5035** (Steam 27309397, UE 5.7.4), UE4SS

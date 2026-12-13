@@ -7,7 +7,7 @@
 
 namespace {
 std::filesystem::path mod_path;
-bool remove_exclusion = true;
+bool remove_exclusion = false;
 bool development = false;
 
 void write_log(const char* message) {
@@ -148,9 +148,9 @@ public:
         GetModuleFileNameW(module, path, 32768);
         mod_path = std::filesystem::path(path).parent_path().parent_path();
         wchar_t value[32];
-        GetPrivateProfileStringW(L"UprightFountains", L"RemoveCenterExclusion", L"true", value, 32,
+        GetPrivateProfileStringW(L"UprightFountains", L"RemoveCenterExclusion", L"false", value, 32,
                                  (mod_path / "config.ini").c_str());
-        remove_exclusion = _wcsicmp(value, L"false") != 0 && wcscmp(value, L"0") != 0;
+        remove_exclusion = _wcsicmp(value, L"true") == 0 || wcscmp(value, L"1") == 0;
         development = GetPrivateProfileIntW(L"Development", L"EnableCommands", 0, (mod_path / "config.ini").c_str()) != 0;
         write_log("DLL constructed; UE4SS ABI initialized");
     }

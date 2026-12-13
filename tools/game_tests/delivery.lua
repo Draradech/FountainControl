@@ -26,20 +26,22 @@ local cx,cy,cz=FCProbeCatch(receiver:GetAddress())
 local offset={X=cx-position.X,Y=cy-position.Y,Z=cz-position.Z}
 local visuals=FindFirstOf('ProductVisualSystem')
 local item=FName('SilverCoin'):GetComparisonIndex()
+local _,remove,ready=FCNativeInfo()
+assert(ready)
 local cases={
- {'vertical down',0,-100,1000,-1,true},
- {'vertical level',0,0,1000,-1,true},
- {'vertical up',0,100,1000,-1,true},
+ {'vertical down',0,-100,1000,-1,remove},
+ {'vertical level',0,0,1000,-1,remove},
+ {'vertical up',0,100,1000,-1,remove},
  {'inner level',50,0,1000,-1,true},
- {'drop boundary',0,-100,100,250,true},
+ {'drop boundary',0,-100,100,250,remove},
  {'beyond drop',0,-100.01,100,250,false},
  {'zero drop',0,-1,0,-1,false},
  {'horizontal boundary',250,0,1000,250,true},
  {'beyond horizontal',250.01,0,1000,250,false},
  {'numbered maximum',500,0,1000,500,true},
  {'default farther below',800,-500,1000,-1,true},
- {'zero radius',0,-100,1000,0,true},
- {'original drop maximum',0,-1000,1000,-1,true},
+ {'zero radius',0,-100,1000,0,remove},
+ {'original drop maximum',0,-1000,1000,-1,remove},
  {'beyond original drop',0,-1000.01,1000,-1,false},
 }
 local function count()

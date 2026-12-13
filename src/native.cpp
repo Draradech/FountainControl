@@ -15,7 +15,7 @@
 namespace fc {
 namespace {
 uintptr_t image;
-bool active = false, remove_centre = true;
+bool active = false, remove_centre = false;
 std::mutex mutex;
 std::unordered_map<void*,Limits> facilities;
 std::unordered_map<void*,uint32_t> building_keys;
