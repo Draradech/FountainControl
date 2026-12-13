@@ -20,7 +20,7 @@ class Image:
         path = Path(os.environ.get('FOUNTAINCONTROL_GAME_EXE', default_path))
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest not in BUILDS:
-            raise RuntimeError('Native comparison requires a verified executable (1.0.4963 or 1.1.5024)')
+            raise RuntimeError('Native comparison requires a verified executable (1.0.4963, 1.1.5024 or 1.1.5035)')
         self.version, self.entry, self.transform, self.fname = BUILDS[digest]
         self.pe=pefile.PE(str(path),fast_load=True)
         self.base=self.pe.OPTIONAL_HEADER.ImageBase
@@ -33,6 +33,8 @@ BUILDS = {
         ('1.0.4963', 0x144A1E1D0, 0x144A1C6C0, 0x141330710),
     'e44fbdbd469fc42a217741da8dbcdcfa967afa245af4a21d1b305110e08d456a':
         ('1.1.5024', 0x144A2CD50, 0x144A2A990, 0x141332C00),
+    '99e816f7700e5e58854160a4f8dd3f8cc5ee7f8437e6c1c73206cc386f3dd86f':
+        ('1.1.5035', 0x144A23F50, 0x144A21B90, 0x141332A30),
 }
 FACILITY, INDICATOR, TARGET = 0x200000, 0x201000, 0x202000
 STACK, STOP = 0x400000, 0x300000

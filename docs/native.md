@@ -1,23 +1,23 @@
-# Native integration, 1.1.5024
+# Native integration, 1.1.5035
 
 All addresses below are preferred-image virtual addresses (base 0x140000000).
 The DLL rebases them against the loaded image. A full executable fingerprint
 gates all hooks; these addresses are not signatures for other builds.
 
-SHA256: `e44fbdbd469fc42a217741da8dbcdcfa967afa245af4a21d1b305110e08d456a`.
+SHA256: `99e816f7700e5e58854160a4f8dd3f8cc5ee7f8437e6c1c73206cc386f3dd86f`.
 
 | Integration | Address |
 |---|---|
-| ScriptInteractionComponent primary interaction | 0x144a33ae0 |
-| Fountain reach predicate | 0x144a2cd50 |
-| Compatible receiver selection | 0x144a27cb0 |
-| Fountain product launch | 0x144a147a0 |
-| Product visual interpolation | 0x144a088e0 |
-| Hopper receive worker | 0x144a1ad00 |
-| Cauldron, goods, hopper, raw material, trash receive | 0x144a21d00, 0x144a21f60, 0x144a221d0, 0x144a22370, 0x144a225a0 |
-| Native save begin / completion | 0x144aedff0 / 0x144adc760 |
-| Reload notification | 0x144aebc50 |
-| SpatialCloneState clone / building creation | 0x144ae84a0 / 0x144af42f0 |
+| ScriptInteractionComponent primary interaction | 0x144a2ad30 |
+| Fountain reach predicate | 0x144a23f50 |
+| Compatible receiver selection | 0x144a1eeb0 |
+| Fountain product launch | 0x144a0b9a0 |
+| Product visual interpolation | 0x1449ffae0 |
+| Hopper receive worker | 0x144a11f00 |
+| Cauldron, goods, hopper, raw material, trash receive | 0x144a18f00, 0x144a19160, 0x144a193d0, 0x144a19570, 0x144a197a0 |
+| Native save begin / completion | 0x144ae4e90 / 0x144ad33d0 |
+| Reload notification | 0x144ae2af0 |
+| SpatialCloneState clone / building creation | 0x144adf2e0 / 0x144aeb190 |
 
 ## Geometry and throws
 
@@ -46,19 +46,19 @@ The existing receiver selector retains native item compatibility and rotation
 among targets, with the extra reach check applied. Changing settings invalidates
 the native nearby-target cache.
 
-The 1.1.5024 port changes the receiver catch-point vtable slot to `+0x570`
+The 1.1.5024 port changed the receiver catch-point vtable slot to `+0x570`
 (previously `+0x568`). The save subsystem's GameState/SpatialGrid fields move
 from `+0xb8/+0xc0` to `+0xe0/+0xe8`. Other raw layouts used by the mod retain
-their offsets; see the [build profile](research/1.1.5024/reference-build.json).
+their offsets; see the [build profile](research/1.1.5035/reference-build.json).
 The visual creator adds a queue-once flag at entity `+1`, without changing the
 hook ABI or duration/pattern/handle fields.
 
 ## Saves and building identity
 
 Native save begin snapshots live registered fountains by SettleKey. In
-1.1.5024, save actions queue at `0x144acbbb0` and start at `0x144af0510`.
-The hook at `0x144adc760` receives `(action, slot, user, success)` directly;
-its success argument comes from the closed writer through `0x144acee10`.
+1.1.5035, save actions queue at `0x144ac27d0` and start at `0x144ae73b0`.
+The hook at `0x144ad33d0` receives `(action, slot, user, success)` directly;
+its success argument comes from the closed writer through `0x144ac5a30`.
 Early failure paths reach the same method with false and discard the snapshot. The native
 completion method commits the companion only when SaveGameToSlot actually
 succeeds, after the `.sav` writer closes. It computes SHA256, writes schema 1
@@ -142,8 +142,8 @@ The preview bridge reads the controller's serial-checked CurrentState weak
 reference at `+0xaf0`. It accepts only `BP_SpatialCloneState_C` in placement
 mode (`+0x148`), and reads its current building records at `+0x2d8`.
 Each record's native entity reference at `+0x1d8` resolves its ghost actor
-through `0x144a74770`, which checks the weak object's serial and validity.
-The CurrentState weak resolver is `0x141543000`. These reads remain protected
+through `0x144a6b530`, which checks the weak object's serial and validity.
+The CurrentState weak resolver is `0x141542e30`. These reads remain protected
 by the existing executable fingerprint; no additional hooks were added.
 
 Only unsettled upright fountain actors are returned. The shared source lookup
